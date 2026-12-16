@@ -36,7 +36,7 @@
   "devDependencies": {
     "@microsoft/rayfin-cli": "^2.1.0",
     "@microsoft/rayfin-guide": "^2.1.0",
-    "typescript": "~6.0.2"
+    "typescript": "~7.0.2"
   },
   "rayfinScriptBases": {
     "build": "npm run -w @rayfin-app/data build && npm run -w @rayfin-app/frontend build",
