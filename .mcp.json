@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "rayfin": {
+      "args": [
+        "-y",
+        "@microsoft/rayfin-mcp@2.1.0",
+        "start"
+      ],
+      "command": "npx",
+      "type": "stdio"
+    }
+  }
+}

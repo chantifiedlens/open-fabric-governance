@@ -1,0 +1,152 @@
+# =============================================================================
+# Open Fabric Governance — ignore rules
+#
+# This is a public repository. Nothing that identifies a tenant, a workspace,
+# a deployment, a credential or a real data estate may be committed.
+# See SECURITY.md and docs/security/README.md before changing this file.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Logs
+# -----------------------------------------------------------------------------
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# -----------------------------------------------------------------------------
+# Dependencies
+# -----------------------------------------------------------------------------
+node_modules
+
+# -----------------------------------------------------------------------------
+# Build output and caches
+# -----------------------------------------------------------------------------
+dist
+dist-ssr
+*.tsbuildinfo
+.vite
+coverage
+.eslintcache
+
+# -----------------------------------------------------------------------------
+# Environment files — never commit real values
+# Only *.example files, which contain placeholders, are tracked.
+# -----------------------------------------------------------------------------
+.env
+.env.*
+.env.local
+.envrc
+!.env.example
+*.local
+.npmrc
+.npmrc.*
+!.npmrc.example
+
+# -----------------------------------------------------------------------------
+# Rayfin local, deployment and environment state
+# These files contain tenant, workspace and item identifiers, backend URLs and
+# publishable keys for a specific deployment.
+# -----------------------------------------------------------------------------
+rayfin/.env*
+!rayfin/.env.example
+rayfin/.env.secrets
+rayfin/.deployments.json
+rayfin/.*.tmp
+rayfin/.temp/
+rayfin.config.json
+
+# Written by the plugin's legacy `connect semantic model` flow. Apps built from
+# this template reach a model through a connector and never generate it, but the
+# plugin can still write it into an app that used that flow.
+packages/frontend/src/fabric.generated.ts
+
+# Local function host settings may contain developer-only secrets.
+# The path is specific on purpose: the Functions capability pack ships a seed
+# file with the same name under .agents/, and that seed must stay tracked.
+packages/functions/local.settings.json
+packages/functions/deploymentdata.json
+# Written by the Rayfin CLI when it generates function types or deploys.
+packages/functions/deploymetadata.json
+packages/functions/runtimemetadata.json
+
+# -----------------------------------------------------------------------------
+# Credentials, keys and cloud CLI state
+# -----------------------------------------------------------------------------
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+*.crt
+*.jks
+*.keystore
+*.publishsettings
+*.secrets.json
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+.azure/
+secrets/
+credentials*.json
+service-principal*.json
+
+# -----------------------------------------------------------------------------
+# Scan output and extracted metadata
+# Real Fabric or source-system metadata must never be committed. Tests and
+# documentation use synthetic fixtures only (see docs/security/README.md).
+# -----------------------------------------------------------------------------
+scan-output/
+scan-results/
+*.scan.json
+*.scanresult.json
+*.har
+*.har.gz
+*.dmp
+*.sqlite
+*.sqlite3
+.local/
+
+# -----------------------------------------------------------------------------
+# Test diagnostics and local databases
+# -----------------------------------------------------------------------------
+playwright-report/
+test-results/
+.nyc_output/
+*.bak
+*.orig
+*.rej
+
+# -----------------------------------------------------------------------------
+# Python (future data engineering and scanning components)
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# -----------------------------------------------------------------------------
+# Editors and operating systems
+# -----------------------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

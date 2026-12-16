@@ -1,0 +1,35 @@
+{
+  "name": "@rayfin-app/functions",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/function_app.js",
+  "exports": {
+    ".": "./dist/function_app.js",
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/types.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --build",
+    "build:watch": "tsc --build --watch",
+    "clean": "rimraf dist",
+    "lint": "eslint .",
+    "test": "tsc -p tsconfig.test.json && vitest run"
+  },
+  "dependencies": {
+    "@microsoft/fabric-user-data-functions": "^2.1.0",
+    "@rayfin-app/shared": "*"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.4.1",
+    "globals": "^17.6.0",
+    "rimraf": "^6.0.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.38.0",
+    "vitest": "^4.1.8"
+  }
+}

@@ -1,0 +1,74 @@
+name: Connector proposal
+description: Propose a scanner connector for a source platform.
+title: '[Connector]: '
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for proposing a connector.
+
+        No scanner connector exists yet, and the connector contract will be defined in Phase 1 of the roadmap. Connectors for sources outside Microsoft Fabric are planned for Phase 3. Proposals are welcome now, because they help to shape the contract. Please read the connector principles in `docs/connectors/README.md` first.
+
+        **Do not include sensitive information.** No credentials, no connection strings, no real server names or identifiers, and no real metadata.
+  - type: input
+    id: source
+    attributes:
+      label: Source platform
+      description: The platform, and the versions or editions that the connector would support.
+      placeholder: For example, a relational database or a cloud data platform
+    validations:
+      required: true
+  - type: textarea
+    id: metadata
+    attributes:
+      label: Available metadata
+      description: Which metadata can be read from the source (for example databases, schemas, tables, columns, types, lineage), and through which interface or API.
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Read-only permissions required
+      description: The least-privileged, read-only permissions that the scanning identity would need. Explain what each permission is used for.
+    validations:
+      required: true
+  - type: textarea
+    id: authentication
+    attributes:
+      label: Authentication
+      description: Which authentication methods the source supports, and how credentials would stay server-side. Describe the method only; do not include any credential.
+    validations:
+      required: true
+  - type: textarea
+    id: mapping
+    attributes:
+      label: Mapping to the canonical model
+      description: How the source's concepts would map to sources, containers, assets and fields. Mention anything that may not fit.
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing without the source
+      description: How the connector could be tested in CI with synthetic fixtures and mocks, without access to a real system.
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Would you like to work on this connector?
+      options:
+        - 'Yes'
+        - Yes, with guidance
+        - 'No'
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I read the connector principles.
+          required: true
+        - label: The connector would be read-only by default.
+          required: true
+        - label: This proposal contains no credentials, real identifiers, personal information or real metadata.
+          required: true

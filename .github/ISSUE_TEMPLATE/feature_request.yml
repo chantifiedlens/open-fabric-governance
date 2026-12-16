@@ -1,0 +1,63 @@
+name: Feature request
+description: Suggest an improvement or a new capability.
+title: '[Feature]: '
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the suggestion. The project is at an early stage, so please check the roadmap (`ROADMAP.md`) first: your idea may already be planned for a later phase.
+
+        **Do not include sensitive information.** No credentials, no real tenant, workspace or item IDs, no personal information and no real scan output.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the governance need or the difficulty you have today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What do you propose?
+      description: Describe the behaviour you would like to see.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Overview
+        - Data Estate
+        - Connections
+        - Scans
+        - Classification
+        - Data Quality
+        - Lineage
+        - Governance
+        - Administration
+        - Developer experience or documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches you thought about, including existing tools.
+  - type: textarea
+    id: security
+    attributes:
+      label: Security and privacy considerations
+      description: Does this need new permissions, handle credentials or touch personal data? How should that be kept safe?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I checked the roadmap and the existing issues.
+          required: true
+        - label: This request contains no credentials, real identifiers, personal information or real scan output.
+          required: true

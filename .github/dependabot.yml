@@ -1,0 +1,47 @@
+version: 2
+
+updates:
+  # npm workspaces: one lock file in the repository root covers all packages.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # Every @microsoft/rayfin-* package must be on the same version, so they
+      # are always updated together in a single pull request.
+      rayfin:
+        patterns:
+          - '@microsoft/rayfin-*'
+          - '@microsoft/fabric-*'
+      react:
+        patterns:
+          - react
+          - react-dom
+          - '@types/react'
+          - '@types/react-dom'
+      development-tooling:
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+        exclude-patterns:
+          - '@microsoft/rayfin-*'
+          - '@microsoft/fabric-*'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      github-actions:
+        patterns:
+          - '*'
